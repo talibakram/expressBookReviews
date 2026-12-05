@@ -1,4 +1,3 @@
-
 const express = require('express');
 let books = require("./booksdb.js");
 let isValid = require("./auth_users.js").isValid;
@@ -43,8 +42,17 @@ public_users.get('/author/:author', function (req, res) {
 
 // Get all books based on title
 public_users.get('/title/:title', function (req, res) {
-    //Write your code here
-    return res.status(300).json({ message: "Yet to be implemented" });
+    const title = req.params.title;
+    const keys = Object.keys(books);
+    let filtered_books = [];
+
+    keys.forEach((key) => {
+        if (books[key].title === title) {
+            filtered_books.push(books[key]);
+        }
+    });
+
+    return res.send(filtered_books);
 });
 
 
