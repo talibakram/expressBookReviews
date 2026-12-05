@@ -29,6 +29,22 @@ async function getBookByISBN(isbn) {
 }
 
 
+// Task 12: Get book details based on Author
+async function getBookByAuthor(author) {
+    try {
+        const response = await axios.get(
+            `http://localhost:5000/author/${encodeURIComponent(author)}`
+        );
+
+        console.log("Book details based on Author:");
+        console.log(response.data);
+    } catch (error) {
+        console.log("Error fetching books by author:", error.message);
+    }
+}
+
+
 // Function calls
 getAllBooks();
 getBookByISBN(1);
+getBookByAuthor("Chinua Achebe");
