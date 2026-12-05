@@ -1,7 +1,7 @@
 
 const axios = require('axios');
 
-// Get the list of all books using Async-Await
+// Task 10: Get the list of all books
 async function getAllBooks() {
     try {
         const response = await axios.get('http://localhost:5000/');
@@ -13,5 +13,22 @@ async function getAllBooks() {
     }
 }
 
-// Call the function
+
+// Task 11: Get book details based on ISBN
+async function getBookByISBN(isbn) {
+    try {
+        const response = await axios.get(
+            `http://localhost:5000/isbn/${isbn}`
+        );
+
+        console.log("Book details based on ISBN:");
+        console.log(response.data);
+    } catch (error) {
+        console.log("Error fetching book by ISBN:", error.message);
+    }
+}
+
+
+// Function calls
 getAllBooks();
+getBookByISBN(1);
