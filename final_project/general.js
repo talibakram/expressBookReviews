@@ -44,7 +44,23 @@ async function getBookByAuthor(author) {
 }
 
 
+// Task 13: Get book details based on Title
+async function getBookByTitle(title) {
+    try {
+        const response = await axios.get(
+            `http://localhost:5000/title/${encodeURIComponent(title)}`
+        );
+
+        console.log("Book details based on Title:");
+        console.log(response.data);
+    } catch (error) {
+        console.log("Error fetching books by title:", error.message);
+    }
+}
+
+
 // Function calls
 getAllBooks();
 getBookByISBN(1);
 getBookByAuthor("Chinua Achebe");
+getBookByTitle("Things Fall Apart");
